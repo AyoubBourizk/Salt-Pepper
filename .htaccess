@@ -1,0 +1,38 @@
+# Salt & Pepper Care - Apache configuration
+
+AddDefaultCharset UTF-8
+DirectoryIndex index.php
+
+# No directory listings (uploads, assets...)
+Options -Indexes
+
+# Dotfiles (.env, .htaccess, .gitignore...) and non-web files are never served
+<FilesMatch "(^\.|\.(sql|log|ini|env|txt|bat|ps1|sh|md|lock|json|xml|dist|yml|yaml|ts|tex|aux|toc|lof|lot|out|fls|fdb_latexmk|gz|phar)$)">
+    Require all denied
+</FilesMatch>
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Internal folders are not reachable over HTTP
+    RewriteRule (^|/)\.(git|github|remember|qodo|idea|vscode)(/|$) - [F,L]
+    RewriteRule ^(controllers|models|views|includes|config|database|scripts|services|tests|logs|storage|vendor|sql|node_modules|docs|report)(/|$) - [F,L]
+    RewriteRule ^routes\.php$ - [F,L]
+
+    # Basic filter against script injection through the query string
+    RewriteCond %{QUERY_STRING} (<|%3C)([^s]*s)+cript.*(>|%3E) [NC,OR]
+    RewriteCond %{QUERY_STRING} GLOBALS(=|\[|\%[0-9A-Z]{0,2}) [OR]
+    RewriteCond %{QUERY_STRING} _REQUEST(=|\[|\%[0-9A-Z]{0,2})
+    RewriteRule .* - [F,L]
+
+    # Front controller: everything that is not an existing file goes to index.php
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteRule ^ index.php [QSA,L]
+</IfModule>
+
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>

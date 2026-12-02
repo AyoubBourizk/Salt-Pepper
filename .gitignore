@@ -1,0 +1,56 @@
+# Environment / secrets
+.env
+.env.*
+!.env.example
+
+# Dependencies
+/vendor/
+/node_modules/
+composer.phar
+
+# Runtime data (never commit user data)
+/logs/*
+!/logs/.gitkeep
+!/logs/.htaccess
+/uploads/*
+!/uploads/.gitkeep
+!/uploads/.htaccess
+/assets/uploads/
+/storage/*
+!/storage/.gitkeep
+!/storage/.htaccess
+/config/settings.json
+
+# Test / tooling output
+/.phpunit.cache/
+.phpunit.result.cache
+/coverage/
+/test-results/
+/playwright-report/
+
+# Local tooling
+.qodo/
+.remember/
+.claude/settings.local.json
+
+# IDE / OS
+.idea/
+.vscode/
+*.swp
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Academic report (kept locally, not published)
+/report/
+
+# LaTeX build artefacts
+*.aux
+*.fdb_latexmk
+*.fls
+*.lof
+*.lot
+*.out
+*.toc
+*.synctex.gz
+*.synctex(busy)

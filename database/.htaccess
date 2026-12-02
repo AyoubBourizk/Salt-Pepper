@@ -1,0 +1,2 @@
+# Internal folder: never served over HTTP
+Require all denied

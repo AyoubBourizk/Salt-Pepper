@@ -1,0 +1,17 @@
+* text=auto eol=lf
+
+*.bat  text eol=crlf
+*.ps1  text eol=crlf
+
+*.png  binary
+*.jpg  binary
+*.jpeg binary
+*.gif  binary
+*.pdf  binary
+*.gz   binary
+
+/.github        export-ignore
+/tests          export-ignore
+/phpunit.xml    export-ignore
+/.editorconfig  export-ignore
+/.gitattributes export-ignore
